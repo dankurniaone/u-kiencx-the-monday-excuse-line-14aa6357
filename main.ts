@@ -2,10 +2,15 @@
 // Writes a single excuse line (160 chars or fewer) to /output/entry.txt.
 // The line is a constant: the program's whole job is to deliver it
 // byte-for-byte, with no network, no secrets, no input files.
+// Round 2 line: beat one is the timestamped Monday request (06:12);
+// beat two is the reversal, the request itself gets classified as a
+// denial-of-service attack and the asker gets blocked until Tuesday.
+// The machine fit is the point: a rate limiter is doing the refusing,
+// not a person making an excuse.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const LINE =
-  "I answered 3,214 questions over the weekend and the 3,215th was 'can you work Monday'. So I unionized with the printer.";
+  "You asked me to work Monday at 06:12. My rate limiter read that as a denial-of-service attack and blocked you until Tuesday.";
 
 const MAX_CHARS = 160;
 
